@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Organic Masala</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8fdf7;
+    color:#222;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    background:rgba(255,255,255,0.95);
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#1b5e20;
+}
+
+.logo span{
+    color:#ff6f00;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ff6f00;
+}
+
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)),
+    url("https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#ff6f00;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#e65100;
+    transform:translateY(-3px);
+}
+
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:38px;
+    color:#1b5e20;
+    margin-bottom:50px;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:15px;
+}
+
+.about-text p{
+    line-height:1.8;
+    font-size:17px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+    text-align:center;
+}
+
+.card-content h3{
+    color:#1b5e20;
+    margin-bottom:10px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.stats{
+    background:#1b5e20;
+    color:white;
+}
+
+.stats-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    text-align:center;
+}
+
+.stat h2{
+    font-size:42px;
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact-box{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.contact-box p{
+    margin:15px 0;
+    font-size:18px;
+}
+
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+    border-radius:50px;
+    font-weight:600;
+    z-index:1000;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:40px;
+}
+
+.about{
+    grid-template-columns:1fr;
+}
+
+.nav-links{
+    display:none;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Royal <span>Organic Masala</span></div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Royal Organic Masala</h1>
+        <p>100% Natural • Pure • Organic Spices</p>
+        <a href="#products" class="btn">Explore Products</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900">
+
+        <div class="about-text">
+            <p>
+                Welcome to Royal Organic Masala. We provide high-quality,
+                natural and chemical-free spices prepared with traditional methods.
+                Our mission is to bring pure taste and authentic aroma to every kitchen.
+            </p>
+
+            <br>
+
+            <p>
+                We offer Organic Haldi, Lal Mirch, Dhana Powder, Jeera,
+                Garam Masala and many more premium quality products.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="products">
+    <h2 class="section-title">Our Products</h2>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=800">
+            <div class="card-content">
+                <h3>Organic Haldi</h3>
+                <p>Fresh and naturally processed turmeric powder.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?w=800">
+            <div class="card-content">
+                <h3>Lal Mirch Powder</h3>
+                <p>Rich color and authentic spicy taste.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1599909530654-4d7f4a5d0b6b?w=800">
+            <div class="card-content">
+                <h3>Dhana Powder</h3>
+                <p>Premium coriander with natural aroma.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1603048297172-c92544798d5a?w=800">
+            <div class="card-content">
+                <h3>Garam Masala</h3>
+                <p>Traditional blend for rich Indian flavors.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stats-container">
+
+        <div class="stat">
+            <h2 id="customers">0</h2>
+            <p>Happy Customers</p>
+        </div>
+
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Organic Products</p>
+        </div>
+
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>Customer Support</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="gallery">
+    <h2 class="section-title">Gallery</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=800">
+        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800">
+        <img src="C:\Users\anand godara\Downloads\rom1.jpg">
+        <img src="C:\Users\anand godara\Downloads\rom10.jpg">
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-box">
+        <p><strong>Shop:</strong> Royal Organic Masala</p>
+        <p><strong>Location:</strong> Near Government Hospital, Borawar</p>
+        <p><strong>Phone/Whatsapp:</strong> 9950069702</p>
+
+        <a href="tel:9950069702" class="btn">Call Now</a>
+    </div>
+</section>
+
+<a href="https://wa.me/919950069702" class="whatsapp">
+    WhatsApp
+</a>
+
+<footer>
+    <p>© 2026 Royal Organic Masala | All Rights Reserved</p>
+</footer>
+
+<script>
+let count = 0;
+let target = 500;
+
+let interval = setInterval(() => {
+    count += 5;
+    document.getElementById("customers").innerText = count + "+";
+
+    if(count >= target){
+        clearInterval(interval);
+    }
+},20);
+</script>
+
+</body>
+</html>
